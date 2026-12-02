@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : UNIZO
+Fichier : item_message_sent.xml
+Description : Bulle de message envoyé par l'utilisateur courant (aligné à droite, vermillon)
+Responsable(s) : Imane Benaddi, Lina Belarbi, Achraf Rharrab, Obaid Ait Mattou
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_msg_sent_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:paddingStart="64dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="4dp">
+
+    <!-- Bulle de texte (Vermillon) -->
+    <TextView
+        android:id="@+id/tv_message_text"
+        style="@style/Text.UNIZO.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_bubble_sent"
+        android:padding="12dp"
+        android:textColor="@color/text_on_primary"
+        tools:text="@string/sample_msg_sent" />
+
+    <!-- Heure d'envoi -->
+    <TextView
+        android:id="@+id/tv_message_time"
+        style="@style/Text.UNIZO.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/text_hint"
+        tools:text="@string/sample_msg_time" />
+
+</LinearLayout>
