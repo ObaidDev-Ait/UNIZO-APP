@@ -1,3 +1,88 @@
 <resources>
     <string name="app_name">UNIZO APP</string>
+    <string name="app_version">UNIZO v1.0</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Catalogue</string>
+    <string name="nav_favorites">Favoris</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Home & Catalogue (Lot B) -->
+    <string name="home_title">Catalogue UNIZO</string>
+    <string-array name="categories">
+        <item>Toutes</item>
+        <item>Livres</item>
+        <item>Électronique</item>
+        <item>Cours</item>
+        <item>Matériel</item>
+    </string-array>
+    <string name="hint_search">Rechercher un produit…</string>
+    <string name="btn_sort">Trier</string>
+    <string name="btn_publish">Publier</string>
+    <string name="btn_favorites">Favoris</string>
+    <string name="btn_profile">Profil</string>
+    <string name="empty_products">Aucun produit trouvé</string>
+    <string name="menu_reset_filters">Réinitialiser les filtres</string>
+    <string name="menu_about">À propos de UNIZO</string>
+    <string name="about_message">UNIZO est une marketplace étudiante permettant de vendre, acheter et échanger du matériel universitaire.</string>
+    <string name="sort_default">Tri par défaut</string>
+    <string name="sort_price_asc">Prix croissant</string>
+    <string name="sort_price_desc">Prix décroissant</string>
+    <string name="dialog_close">Fermer</string>
+    <string name="dialog_contact_seller">Contacter le vendeur</string>
+
+    <!-- Publish -->
+    <string name="publish_title">Publier une annonce</string>
+    <string name="hint_product_title">Titre du produit</string>
+    <string name="hint_product_price">Prix en MAD</string>
+    <string name="hint_product_description">Description</string>
+    <string name="btn_submit_product">Publier l\'annonce</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">Mes favoris</string>
+    <string name="empty_favorites">Aucun produit en favoris pour le moment</string>
+
+    <!-- Login -->
+    <string name="login_title">Connexion UNIZO</string>
+    <string name="login_subtitle">Marketplace étudiante</string>
+    <string name="hint_email">Email universitaire</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="btn_login">Se connecter</string>
+
+    <!-- Chat -->
+    <string name="chat_online_status">En ligne</string>
+    <string name="hint_message">Écrire un message…</string>
+    <string name="btn_send">Envoyer</string>
+    <string name="badge_sale">VENTE</string>
+    <string name="badge_exchange">ÉCHANGE</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Mon Profil</string>
+    <string name="edit_profile">Modifier le profil</string>
+    <string name="stat_announcements">Annonces</string>
+    <string name="stat_sales">Ventes</string>
+    <string name="stat_exchanges">Échanges</string>
+    <string name="menu_my_announcements">Mes annonces</string>
+    <string name="menu_my_favorites">Mes favoris</string>
+    <string name="menu_settings">Paramètres</string>
+    <string name="menu_help">Aide &amp; Support</string>
+    <string name="btn_logout">Déconnexion</string>
+
+    <!-- Content descriptions -->
+    <string name="desc_avatar">Avatar utilisateur</string>
+    <string name="desc_photo">Photo du produit</string>
+    <string name="desc_chevron">Ouvrir</string>
+    <string name="desc_favorite">Ajouter aux favoris</string>
+
+    <!-- Sample preview texts -->
+    <string name="sample_seller_name">Youssef</string>
+    <string name="sample_seller_faculty">Université Mohammed V - Rabat</string>
+    <string name="sample_product_title">Manuel d\'Algèbre L1</string>
+    <string name="sample_price">80 MAD</string>
+    <string name="sample_user_name">Imane Benaddi</string>
+    <string name="sample_user_email">imane.benaddi@etudiant.univ.ma</string>
+    <string name="sample_msg_received">Salut ! Est-ce toujours disponible ?</string>
+    <string name="sample_msg_sent">Oui, toujours disponible !</string>
+    <string name="sample_msg_time">14:30</string>
 </resources>
