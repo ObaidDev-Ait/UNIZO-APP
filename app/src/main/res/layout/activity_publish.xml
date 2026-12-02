@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : UNIZO
+ Fichier : activity_publish.xml
+ Description : Formulaire simple pour ajouter une annonce au catalogue
+ Responsable(s) :
+ - Lina Belarbi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tb_publish"
+        style="@style/Widget.UNIZO.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/publish_title" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_16">
+
+        <EditText
+            android:id="@+id/et_publish_title"
+            style="@style/Widget.UNIZO.Input"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:autofillHints="none"
+            android:background="@drawable/bg_input_normal"
+            android:hint="@string/hint_product_title"
+            android:inputType="textCapSentences" />
+
+        <EditText
+            android:id="@+id/et_publish_price"
+            style="@style/Widget.UNIZO.Input"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/spacing_12"
+            android:autofillHints="none"
+            android:background="@drawable/bg_input_normal"
+            android:hint="@string/hint_product_price"
+            android:inputType="numberDecimal" />
+
+        <Spinner
+            android:id="@+id/sp_publish_category"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/spacing_12"
+            android:background="@drawable/bg_input_normal"
+            android:paddingStart="@dimen/spacing_8"
+            android:paddingEnd="@dimen/spacing_8" />
+
+        <EditText
+            android:id="@+id/et_publish_description"
+            style="@style/Widget.UNIZO.Input"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:layout_marginTop="@dimen/spacing_12"
+            android:autofillHints="none"
+            android:background="@drawable/bg_input_normal"
+            android:gravity="top"
+            android:hint="@string/hint_product_description"
+            android:inputType="textCapSentences|textMultiLine" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_submit_product"
+            style="@style/Widget.UNIZO.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/spacing_24"
+            android:text="@string/btn_submit_product" />
+
+    </LinearLayout>
+
+</LinearLayout>

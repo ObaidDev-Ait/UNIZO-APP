@@ -2,7 +2,6 @@ package com.example.unizoapp;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.database.Cursor;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -28,7 +27,6 @@ public class ProfileActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         SharedPreferences prefs = getSharedPreferences("UnizoPrefs", MODE_PRIVATE);
-        long userId = prefs.getLong("userId", 1L);
         String name = prefs.getString("userName", "Imane Benaddi");
         String email = prefs.getString("userEmail", "imane.benaddi@etudiant.univ.ma");
 
@@ -53,23 +51,6 @@ public class ProfileActivity extends AppCompatActivity {
             finish();
         });
 
-        setupBottomNavigation();
-    }
-
-    private void setupBottomNavigation() {
-        findViewById(R.id.ll_nav_profile).setSelected(true);
-        findViewById(R.id.ll_nav_home).setOnClickListener(v -> {
-            startActivity(new Intent(ProfileActivity.this, HomeActivity.class));
-            finish();
-        });
-        findViewById(R.id.ll_nav_favorites).setOnClickListener(v -> {
-            startActivity(new Intent(ProfileActivity.this, FavoritesActivity.class));
-            finish();
-        });
-        findViewById(R.id.ll_nav_messages).setOnClickListener(v -> {
-            Intent intent = new Intent(ProfileActivity.this, ChatActivity.class);
-            intent.putExtra("productId", 1L);
-            startActivity(intent);
-        });
+        NavigationHelper.setupBottomNav(this, R.id.ll_nav_profile);
     }
 }

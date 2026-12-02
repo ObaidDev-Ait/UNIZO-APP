@@ -45,7 +45,7 @@ public class ChatActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
-        toolbar.setNavigationOnClickListener(v -> onBackPressed());
+        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
         lvMessages = findViewById(R.id.lv_chat_messages);
         etInput = findViewById(R.id.et_chat_input);
@@ -75,41 +75,43 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void loadProductBanner() {
-        Cursor cursor = dbHelper.getProductById(productId);
-        if (cursor != null && cursor.moveToFirst()) {
-            String title = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_TITLE));
-            double price = cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_PRICE));
-            String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_TYPE));
-            String photoName = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_PHOTO));
-            cursor.close();
+        try (Cursor cursor = dbHelper.getProductById(productId)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                String title = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_TITLE));
+                double price = cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_PRICE));
+                String type = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_TYPE));
+                String photoName = cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_PRODUCT_PHOTO));
 
-            TextView tvTitle = findViewById(R.id.tv_banner_title);
-            TextView tvPrice = findViewById(R.id.tv_banner_price);
-            TextView tvBadge = findViewById(R.id.tv_banner_badge);
-            ImageView ivPhoto = findViewById(R.id.iv_banner_photo);
-            TextView tvSellerName = findViewById(R.id.tv_chat_seller_name);
+                TextView tvTitle = findViewById(R.id.tv_banner_title);
+                TextView tvPrice = findViewById(R.id.tv_banner_price);
+                TextView tvBadge = findViewById(R.id.tv_banner_badge);
+                ImageView ivPhoto = findViewById(R.id.iv_banner_photo);
+                TextView tvSellerName = findViewById(R.id.tv_chat_seller_name);
 
-            tvTitle.setText(title);
-            tvPrice.setText((int) price + " DH");
+                tvTitle.setText(title);
+                tvPrice.setText((int) price + " DH");
 
-            if ("VENTE".equals(type)) {
-                tvBadge.setText("VENTE");
-                tvBadge.setBackgroundResource(R.drawable.bg_badge_sale);
-            } else {
-                tvBadge.setText("ÉCHANGE");
-                tvBadge.setBackgroundResource(R.drawable.bg_badge_exchange);
-            }
+                if ("VENTE".equals(type)) {
+                    tvBadge.setText("VENTE");
+                    tvBadge.setBackgroundResource(R.drawable.bg_badge_sale);
+                } else {
+                    tvBadge.setText("ÉCHANGE");
+                    tvBadge.setBackgroundResource(R.drawable.bg_badge_exchange);
+                }
 
-            int resId = getResources().getIdentifier(photoName, "drawable", getPackageName());
-            if (resId != 0) {
-                ivPhoto.setImageResource(resId);
-            }
+                if (photoName != null && !photoName.isEmpty()) {
+                    int resId = getResources().getIdentifier(photoName, "drawable", getPackageName());
+                    if (resId != 0) {
+                        ivPhoto.setImageResource(resId);
+                    }
+                }
 
-            Cursor sellerCursor = dbHelper.getUserById(sellerId);
-            if (sellerCursor != null && sellerCursor.moveToFirst()) {
-                String sellerName = sellerCursor.getString(sellerCursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_USER_FIRSTNAME));
-                sellerCursor.close();
-                tvSellerName.setText(sellerName);
+                try (Cursor sellerCursor = dbHelper.getUserById(sellerId)) {
+                    if (sellerCursor != null && sellerCursor.moveToFirst()) {
+                        String sellerName = sellerCursor.getString(sellerCursor.getColumnIndexOrThrow(DatabaseHelper.COLUMN_USER_FIRSTNAME));
+                        tvSellerName.setText(sellerName);
+                    }
+                }
             }
         }
     }
