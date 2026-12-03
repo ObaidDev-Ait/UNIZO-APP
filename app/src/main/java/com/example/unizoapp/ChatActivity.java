@@ -1,5 +1,7 @@
 package com.example.unizoapp;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.os.Bundle;
@@ -14,7 +16,7 @@ import androidx.appcompat.widget.Toolbar;
 
 /**
  * Projet : UNIZO
- * Fichier : ChatActivity.java
+ * Fichier : ChatActivity.java (Lot D - Messagerie)
  * Description : Écran de messagerie instantanée fonctionnel avec stockage SQLite
  * Responsable(s) : Imane Benaddi, Lina Belarbi, Achraf Rharrab, Obaid Ait Mattou
  */
@@ -72,6 +74,18 @@ public class ChatActivity extends AppCompatActivity {
             loadMessages();
             Toast.makeText(this, "Message envoyé", Toast.LENGTH_SHORT).show();
         });
+
+        // Clic sur le bandeau produit (ouvre ProductDetailsActivity si présent dans un autre lot)
+        findViewById(R.id.cl_product_banner).setOnClickListener(v -> {
+            Intent intent = new Intent();
+            intent.setClassName(this, "com.example.unizoapp.ProductDetailsActivity");
+            intent.putExtra("productId", productId);
+            try {
+                startActivity(intent);
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, "Écran Détails pas encore intégré (autre lot)", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void loadProductBanner() {
@@ -121,9 +135,9 @@ public class ChatActivity extends AppCompatActivity {
             currentCursor.close();
         }
         currentCursor = dbHelper.getMessagesForProduct(productId);
-        ChatAdapter chatAdapter = new ChatAdapter(this, currentCursor, currentUserId);
-        lvMessages.setAdapter(chatAdapter);
-        lvMessages.setSelection(chatAdapter.getCount() - 1);
+        MessageAdapter messageAdapter = new MessageAdapter(this, currentCursor, currentUserId);
+        lvMessages.setAdapter(messageAdapter);
+        lvMessages.setSelection(messageAdapter.getCount() - 1);
     }
 
     @Override
