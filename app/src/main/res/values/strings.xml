@@ -43,12 +43,31 @@
     <string name="favorites_title">Mes favoris</string>
     <string name="empty_favorites">Aucun produit en favoris pour le moment</string>
 
-    <!-- Login -->
+    <!-- Login & Register (Lot A) -->
     <string name="login_title">Connexion UNIZO</string>
     <string name="login_subtitle">Marketplace étudiante</string>
     <string name="hint_email">Email universitaire</string>
     <string name="hint_password">Mot de passe</string>
     <string name="btn_login">Se connecter</string>
+    <string name="remember_me">Se souvenir de moi</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="no_account_register">Pas encore de compte ? S\'inscrire</string>
+
+    <string name="register_title">Créer un compte</string>
+    <string name="register_subtitle">Rejoignez la marketplace UNIZO</string>
+    <string name="hint_firstname">Prénom</string>
+    <string name="hint_lastname">Nom</string>
+    <string name="hint_confirm_password">Confirmer le mot de passe</string>
+    <string name="label_faculty">Filière / Campus</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="already_have_account">Déjà un compte ? Se connecter</string>
+    <string-array name="faculties">
+        <item>EMSI - 4IIR</item>
+        <item>EMSI - 3IIR</item>
+        <item>EMSI - Génie Civil</item>
+        <item>EMSI - Génie Industriel</item>
+        <item>Université Mohammed V - Rabat</item>
+    </string-array>
 
     <!-- Chat -->
     <string name="chat_online_status">En ligne</string>

@@ -37,10 +37,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Table messages
     public static final String TABLE_MESSAGES = "messages";
+    public static final String COLUMN_MSG_ID = COLUMN_ID;
     public static final String COLUMN_MSG_SENDER_ID = "sender_id";
     public static final String COLUMN_MSG_RECEIVER_ID = "receiver_id";
     public static final String COLUMN_MSG_PRODUCT_ID = "product_id";
     public static final String COLUMN_MSG_CONTENT = "content";
+    public static final String COLUMN_MSG_TEXT = COLUMN_MSG_CONTENT;
     public static final String COLUMN_MSG_TIMESTAMP = "timestamp";
 
     // Table favorites
@@ -166,6 +168,32 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMN_ID + " = ?",
                 new String[]{String.valueOf(userId)},
                 null, null, null);
+    }
+
+    public Cursor getUserByEmail(String email) {
+        SQLiteDatabase db = getReadableDatabase();
+        return db.query(TABLE_USERS, null,
+                COLUMN_USER_EMAIL + " = ?",
+                new String[]{email},
+                null, null, null);
+    }
+
+    public long saveOrUpdateUser(String firstName, String lastName, String email, String faculty) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put(COLUMN_USER_FIRSTNAME, firstName);
+        cv.put(COLUMN_USER_LASTNAME, lastName);
+        cv.put(COLUMN_USER_EMAIL, email);
+        cv.put(COLUMN_USER_FACULTY, faculty);
+
+        try (Cursor cursor = getUserByEmail(email)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                long existingId = cursor.getLong(cursor.getColumnIndexOrThrow(COLUMN_ID));
+                db.update(TABLE_USERS, cv, COLUMN_ID + " = ?", new String[]{String.valueOf(existingId)});
+                return existingId;
+            }
+        }
+        return db.insert(TABLE_USERS, null, cv);
     }
 
     public List<Product> getAllProducts() {
