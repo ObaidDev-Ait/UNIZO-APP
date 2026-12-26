@@ -2,6 +2,7 @@ package com.example.unizoapp;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
@@ -100,5 +101,15 @@ public class SessionManager {
      */
     public static boolean isFirebaseConfigured(Context context) {
         return !FirebaseApp.getApps(context.getApplicationContext()).isEmpty();
+    }
+
+    /**
+     * Mode démo : APK de debug sans google-services.json. La session est locale et le mot de passe
+     * n'est pas vérifié. Se désactive dès que Firebase est configuré, et jamais actif en release.
+     */
+    public static boolean isDemoMode(Context context) {
+        boolean debuggable =
+                (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+        return debuggable && !isFirebaseConfigured(context);
     }
 }

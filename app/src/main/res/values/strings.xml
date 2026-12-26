@@ -75,6 +75,7 @@
     <string name="forgot_password">Mot de passe oublié ?</string>
     <string name="no_account_register">Pas encore de compte ? S\'inscrire</string>
 
+    <string name="demo_mode">Mode démo : Firebase non configuré, mot de passe non vérifié</string>
     <string name="register_title">Créer un compte</string>
     <string name="register_subtitle">Rejoignez la marketplace UNIZO</string>
     <string name="hint_firstname">Prénom</string>

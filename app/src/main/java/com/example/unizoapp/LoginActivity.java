@@ -89,6 +89,13 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        if (SessionManager.isDemoMode(this)) {
+            enregistrerSessionDepuisUtilisateur(null, email);
+            Toast.makeText(this, R.string.demo_mode, Toast.LENGTH_LONG).show();
+            ouvrirAccueil();
+            return;
+        }
+
         if (!SessionManager.isFirebaseConfigured(this)) {
             Toast.makeText(this, "Firebase non configuré : ajoutez app/google-services.json", Toast.LENGTH_LONG).show();
             return;

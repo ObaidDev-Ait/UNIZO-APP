@@ -96,6 +96,16 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
+        if (SessionManager.isDemoMode(this)) {
+            long demoUserId = dbHelper.saveOrUpdateUser(firstName, lastName, email, faculty);
+            sessionManager.createLoginSession(demoUserId, firstName + " " + lastName, email, faculty);
+            Toast.makeText(this, R.string.demo_mode, Toast.LENGTH_LONG).show();
+            Intent demoIntent = new Intent(RegisterActivity.this, HomeActivity.class);
+            demoIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(demoIntent);
+            return;
+        }
+
         if (!SessionManager.isFirebaseConfigured(this)) {
             Toast.makeText(this, "Firebase non configuré : ajoutez app/google-services.json", Toast.LENGTH_LONG).show();
             return;
