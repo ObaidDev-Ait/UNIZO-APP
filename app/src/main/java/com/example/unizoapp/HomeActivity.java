@@ -120,7 +120,7 @@ public class HomeActivity extends AppCompatActivity implements ProductAdapter.On
         Button btnSort = findViewById(R.id.btn_sort);
 
         btnPublish.setOnClickListener(v ->
-                startActivity(new Intent(HomeActivity.this, PublishActivity.class)));
+                startActivity(new Intent(HomeActivity.this, AddProductActivity.class)));
 
         btnFavorites.setOnClickListener(v ->
                 startActivity(new Intent(HomeActivity.this, FavoritesActivity.class)));
@@ -162,20 +162,9 @@ public class HomeActivity extends AppCompatActivity implements ProductAdapter.On
 
     @Override
     public void onProductClick(Product product) {
-        new AlertDialog.Builder(this)
-                .setTitle(product.getTitle())
-                .setMessage("Catégorie : " + product.getCategory()
-                        + "\nPrix : " + (int) product.getPrice() + " MAD"
-                        + "\n\n" + product.getDescription())
-                .setPositiveButton(R.string.dialog_contact_seller, (dialog, which) -> {
-                    Intent intent = new Intent(HomeActivity.this, ChatActivity.class);
-                    intent.putExtra("productId", parseId(product.getId(), 1L));
-                    intent.putExtra("sellerId", parseId(product.getSellerId(), 2L));
-                    intent.putExtra("productTitle", product.getTitle());
-                    startActivity(intent);
-                })
-                .setNegativeButton(R.string.dialog_close, null)
-                .show();
+        Intent intent = new Intent(this, ProductDetailsActivity.class);
+        intent.putExtra(Constants.EXTRA_PRODUCT_ID, parseId(product.getId(), -1L));
+        startActivity(intent);
     }
 
     @Override

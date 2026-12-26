@@ -25,6 +25,11 @@
         <activity android:name=".HomeActivity" android:exported="false" />
         <activity android:name=".FavoritesActivity" android:exported="false" />
         <activity android:name=".PublishActivity" android:exported="false" />
+        <activity android:name=".ProductDetailsActivity" android:exported="false" />
+        <activity
+            android:name=".AddProductActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ChatActivity"
             android:exported="false"

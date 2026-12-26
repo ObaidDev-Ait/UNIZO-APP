@@ -59,13 +59,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 p.isFavorite() ? R.drawable.ic_favorite : R.drawable.ic_favorite_border
         );
 
-        String imageUrl = p.getImageUrl();
-        int resId = 0;
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            resId = h.itemView.getContext().getResources().getIdentifier(
-                    imageUrl, "drawable", h.itemView.getContext().getPackageName());
-        }
-        h.imgProduct.setImageResource(resId != 0 ? resId : R.drawable.ic_camera);
+        ProductImages.load(h.imgProduct, p.getImageUrl());
 
         h.itemView.setOnClickListener(v -> {
             if (listener != null) {

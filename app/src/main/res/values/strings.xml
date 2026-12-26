@@ -43,6 +43,28 @@
     <string name="favorites_title">Mes favoris</string>
     <string name="empty_favorites">Aucun produit en favoris pour le moment</string>
 
+    <!-- Lot C : détails, favoris, publication -->
+    <string name="details_title">Détails du produit</string>
+    <string name="details_description">Description</string>
+    <string name="details_no_description">Aucune description</string>
+    <string name="details_seller">Vendeur</string>
+    <string name="details_unknown_seller">Vendeur inconnu</string>
+    <string name="details_own_product">C\'est votre annonce</string>
+    <string name="price_mad">%1$s MAD</string>
+    <string name="favorite_added">Ajouté aux favoris</string>
+    <string name="favorite_removed">Retiré des favoris</string>
+    <string name="btn_choose_photo">Choisir une photo</string>
+    <string name="btn_change_photo">Changer la photo</string>
+    <string name="photo_loading">Chargement de la photo…</string>
+    <string name="product_published">Annonce publiée</string>
+    <string name="error_title">Le titre doit contenir au moins 3 caractères</string>
+    <string name="error_price">Entrez un prix valide (0 ou plus)</string>
+    <string name="error_photo">Impossible de charger cette photo</string>
+    <string name="error_product_not_found">Produit introuvable</string>
+    <string name="desc_back">Retour</string>
+    <string name="desc_category">Catégorie</string>
+    <string name="desc_favorite_remove">Retirer des favoris</string>
+
     <!-- Login -->
     <string name="login_title">Connexion UNIZO</string>
     <string name="login_subtitle">Marketplace étudiante</string>

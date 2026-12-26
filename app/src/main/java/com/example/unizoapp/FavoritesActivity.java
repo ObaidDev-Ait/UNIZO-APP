@@ -58,9 +58,8 @@ public class FavoritesActivity extends AppCompatActivity implements ProductAdapt
 
     @Override
     public void onProductClick(Product product) {
-        Intent intent = new Intent(this, ChatActivity.class);
-        intent.putExtra("productId", parseId(product.getId(), 1L));
-        intent.putExtra("sellerId", parseId(product.getSellerId(), 2L));
+        Intent intent = new Intent(this, ProductDetailsActivity.class);
+        intent.putExtra(Constants.EXTRA_PRODUCT_ID, parseId(product.getId(), -1L));
         startActivity(intent);
     }
 
@@ -68,7 +67,7 @@ public class FavoritesActivity extends AppCompatActivity implements ProductAdapt
     public void onFavoriteClick(Product product) {
         ProductRepository.toggleFavorite(product);
         refreshFavorites();
-        Toast.makeText(this, "Retiré des favoris", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, R.string.favorite_removed, Toast.LENGTH_SHORT).show();
     }
 
     private long parseId(String rawId, long fallback) {

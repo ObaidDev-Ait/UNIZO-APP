@@ -90,9 +90,27 @@ public class ProductRepository {
     }
 
     public static void addProduct(String title, double price, String category, String description) {
+        addProduct(title, price, category, description, "ic_camera", "1");
+    }
+
+    public static Product addProduct(String title, double price, String category,
+                                     String description, String imageUrl, String sellerId) {
         initData();
         String newId = String.valueOf(products.size() + 1);
-        products.add(0, new Product(newId, title, price, category, description, "ic_camera", "1"));
+        Product product = new Product(newId, title, price, category, description, imageUrl, sellerId);
+        products.add(0, product);
+        return product;
+    }
+
+    /** Retourne le produit, ou null si l'id est inconnu. */
+    public static Product getProductById(String id) {
+        initData();
+        for (Product p : products) {
+            if (p.getId().equals(id)) {
+                return p;
+            }
+        }
+        return null;
     }
 
     public static boolean toggleFavorite(Product product) {
