@@ -2,7 +2,6 @@ package com.example.unizoapp;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -27,9 +26,7 @@ public class ProfileActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.tb_profile);
         setSupportActionBar(toolbar);
 
-        SharedPreferences prefs = getSharedPreferences("UnizoPrefs", MODE_PRIVATE);
-        String name = prefs.getString("userName", "Imane Benaddi");
-        String email = prefs.getString("userEmail", "imane.benaddi@etudiant.univ.ma");
+        SessionManager sessionManager = new SessionManager(this);
 
         TextView tvName = findViewById(R.id.tv_user_name);
         TextView tvEmail = findViewById(R.id.tv_user_email);
@@ -37,23 +34,19 @@ public class ProfileActivity extends AppCompatActivity {
         Button btnLogout = findViewById(R.id.btn_logout);
         Button btnEdit = findViewById(R.id.btn_edit_profile);
 
-        tvName.setText(name);
-        tvEmail.setText(email);
-        tvFaculty.setText("Université Mohammed V - Rabat • L3");
+        tvName.setText(sessionManager.getUserName());
+        tvEmail.setText(sessionManager.getUserEmail());
+        tvFaculty.setText(sessionManager.getUserFaculty());
 
         btnEdit.setOnClickListener(v -> Toast.makeText(this, "Mode édition de profil", Toast.LENGTH_SHORT).show());
 
         btnLogout.setOnClickListener(v -> {
-            prefs.edit().putBoolean("isLoggedIn", false).apply();
+            sessionManager.logout();
             Toast.makeText(this, "Déconnexion réussie", Toast.LENGTH_SHORT).show();
 
-            Intent intent = new Intent();
-            intent.setClassName(this, "com.example.unizoapp.LoginActivity");
-            try {
-                startActivity(intent);
-            } catch (ActivityNotFoundException e) {
-                Toast.makeText(this, "Écran Connexion non intégré (autre lot)", Toast.LENGTH_SHORT).show();
-            }
+            Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             finish();
         });
 
