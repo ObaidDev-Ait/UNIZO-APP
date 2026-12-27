@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : UNIZO
+ Fichier : activity_home.xml
+ Description : Interface du catalogue avec recherche, filtre par catégorie et boutons de navigation
+ Responsable(s) :
+ - Lina Belarbi
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tb_home"
+        style="@style/Widget.UNIZO.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        app:title="@string/home_title" />
+
+    <LinearLayout
+        android:id="@+id/ll_filters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tb_home"
+        android:background="@color/surface"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_12">
+
+        <!-- Barre de recherche -->
+        <EditText
+            android:id="@+id/et_search"
+            style="@style/Widget.UNIZO.Input"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:autofillHints="none"
+            android:background="@drawable/bg_input_normal"
+            android:hint="@string/hint_search"
+            android:inputType="text"
+            android:maxLines="1" />
+
+        <!-- Filtre par catégorie (Spinner) et bouton Trier (PopupMenu) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/sp_category"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_normal"
+                android:entries="@array/categories"
+                android:paddingStart="@dimen/spacing_8"
+                android:paddingEnd="@dimen/spacing_8" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_sort"
+                style="@style/Widget.UNIZO.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginStart="@dimen/spacing_8"
+                android:text="@string/btn_sort"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Boutons rapides : Publier / Favoris / Profil -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_8"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_publish"
+                style="@style/Widget.UNIZO.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="@string/btn_publish"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_favorites"
+                style="@style/Widget.UNIZO.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="@dimen/spacing_8"
+                android:layout_weight="1"
+                android:text="@string/btn_favorites"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_profile"
+                style="@style/Widget.UNIZO.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="@dimen/spacing_8"
+                android:layout_weight="1"
+                android:text="@string/btn_profile"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <include
+        android:id="@+id/inc_bottom_nav"
+        layout="@layout/view_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_products"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/ll_filters"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="49dp"
+        android:clipToPadding="false"
+        android:padding="@dimen/spacing_8"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="2"
+        tools:listitem="@layout/item_product" />
+
+    <TextView
+        android:id="@+id/tv_empty_products"
+        style="@style/Text.UNIZO.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/empty_products"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+</RelativeLayout>

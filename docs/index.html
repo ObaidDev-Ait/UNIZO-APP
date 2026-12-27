@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNIZO, la marketplace étudiante</title>
+  <meta name="description" content="Application Android pour vendre, acheter et échanger du matériel universitaire entre étudiants.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="bar">
+    <a class="logo" href="#top">UNIZO</a>
+    <nav aria-label="Navigation principale">
+      <a href="#ecrans">Écrans</a>
+      <a href="#installer">Installer</a>
+      <a href="#equipe">Équipe</a>
+      <a href="https://github.com/ObaidDev-Ait/UNIZO-APP">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="top">
+      <div>
+        <h1>Le matériel du semestre dernier sert encore.</h1>
+        <p class="lead">UNIZO est une application Android qui permet aux étudiants de vendre, d'acheter et d'échanger livres, cours et matériel universitaire.</p>
+        <p class="actions">
+          <a class="btn" href="#installer">Installer le projet</a>
+          <a class="link" href="https://github.com/ObaidDev-Ait/UNIZO-APP">Voir le code</a>
+        </p>
+      </div>
+
+      <div class="demo">
+        <div class="phone" role="group" aria-label="Démonstration du catalogue UNIZO">
+          <p class="phone-title" id="demo-title">Catalogue UNIZO</p>
+          <label class="sr" for="search">Rechercher un produit</label>
+          <input id="search" type="search" placeholder="Rechercher un produit…" autocomplete="off">
+          <div class="chips" id="chips" role="group" aria-label="Catégories"></div>
+          <ul class="products" id="products"></ul>
+          <p class="empty" id="empty" role="status" hidden></p>
+          <div class="tabs">
+            <button type="button" id="tab-home" aria-pressed="true">Catalogue</button>
+            <button type="button" id="tab-fav" aria-pressed="false">Favoris (<span id="fav-count">0</span>)</button>
+          </div>
+        </div>
+        <p class="note">Reconstitution web avec les données de test de l'application. Essayez la recherche et les cœurs.</p>
+      </div>
+    </section>
+
+    <section id="ecrans">
+      <h2>De la recherche au rendez-vous</h2>
+      <dl class="screens">
+        <div><dt>Catalogue</dt><dd>Recherche par mot-clé, filtre par catégorie et tri par prix.</dd></div>
+        <div><dt>Détails</dt><dd>Photo, prix, description, favori et contact direct du vendeur.</dd></div>
+        <div><dt>Favoris</dt><dd>Les produits enregistrés, à portée de main.</dd></div>
+        <div><dt>Publier</dt><dd>Une annonce avec photo, prix, catégorie et description.</dd></div>
+        <div><dt>Messagerie</dt><dd>Une conversation par produit, pour convenir d'un rendez-vous.</dd></div>
+        <div><dt>Profil</dt><dd>Les informations de l'étudiant et la déconnexion.</dd></div>
+      </dl>
+    </section>
+
+    <section id="installer" class="install">
+      <div>
+        <h2>Lancer le projet</h2>
+        <ol>
+          <li>Clonez le dépôt.</li>
+          <li>Ouvrez le dossier dans Android Studio et attendez la synchronisation Gradle.</li>
+          <li>Choisissez un appareil sous Android 7.0 ou plus, puis cliquez sur Run.</li>
+        </ol>
+        <div class="code">
+          <pre><code id="clone">git clone https://github.com/ObaidDev-Ait/UNIZO-APP.git</code></pre>
+          <button type="button" id="copy">Copier</button>
+        </div>
+      </div>
+      <table>
+        <caption>Fiche technique</caption>
+        <tbody>
+          <tr><th scope="row">Langage</th><td>Java 11, layouts XML</td></tr>
+          <tr><th scope="row">Android</th><td>API 24 minimum, API 37 ciblée</td></tr>
+          <tr><th scope="row">Interface</th><td>Material 3</td></tr>
+          <tr><th scope="row">Données</th><td>SQLite et données de test</td></tr>
+          <tr><th scope="row">À venir</th><td>Firebase</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="equipe">
+      <h2>L'équipe</h2>
+      <ul class="team">
+        <li>Imane Benaddi</li>
+        <li>Lina Belarbi</li>
+        <li>Achraf Rharrab</li>
+        <li>Obaid Ait Mattou</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>UNIZO, projet étudiant en cours de développement.</footer>
+</body>
+</html>

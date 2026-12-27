@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Projet : UNIZO
+Fichier : item_message_received.xml
+Description : Bulle de message reçu de l'interlocuteur (aligné à gauche, crème)
+Responsable(s) : Imane Benaddi, Lina Belarbi, Achraf Rharrab, Obaid Ait Mattou
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_msg_received_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="64dp"
+    android:paddingBottom="4dp">
+
+    <!-- Bulle de texte (Crème) -->
+    <TextView
+        android:id="@+id/tv_message_text"
+        style="@style/Text.UNIZO.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chat_bubble_received"
+        android:padding="12dp"
+        android:textColor="@color/text_primary"
+        tools:text="@string/sample_msg_received" />
+
+    <!-- Heure de réception -->
+    <TextView
+        android:id="@+id/tv_message_time"
+        style="@style/Text.UNIZO.Caption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/text_hint"
+        tools:text="@string/sample_msg_time" />
+
+</LinearLayout>
