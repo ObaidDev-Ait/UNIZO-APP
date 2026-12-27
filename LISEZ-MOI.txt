@@ -1,0 +1,21 @@
+UNIZO - Lot C : détails, favoris, publication
+Version identique à la branche main du 26/12/2026.
+Dépôt : https://github.com/ObaidDev-Ait/UNIZO-APP
+
+Le plus simple : git pull origin main (le lot C y est déjà).
+Ce ZIP sert à lire le code. Il ne contient pas le projet complet.
+
+NOUVEAUX FICHIERS
+- ProductDetailsActivity + activity_product_details.xml : fiche produit, favori, contacter le vendeur
+- AddProductActivity + activity_add_product.xml : formulaire et choix de photo
+- ProductImages : import et affichage des photos
+- ProductFormValidator : validation du titre et du prix
+- Constants : clés des extras Intent et de la session
+- LotCTest : 5 tests unitaires
+
+FICHIERS MODIFIÉS
+- FavoritesActivity + activity_favorites.xml : un clic ouvre la fiche produit
+- HomeActivity : ouvre la fiche produit et le nouveau formulaire
+- ProductAdapter : affiche les photos importées
+- ProductRepository : getProductById() et addProduct() avec photo et vendeur
+- AndroidManifest.xml, strings.xml : contiennent aussi des éléments des autres lots
