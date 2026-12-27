@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tb_product_details"
+        style="@style/Widget.UNIZO.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/desc_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/details_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_16">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="260dp">
+
+                <ImageView
+                    android:id="@+id/img_product"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/surface_variant"
+                    android:contentDescription="@string/desc_photo"
+                    tools:src="@drawable/ic_camera" />
+
+                <ImageButton
+                    android:id="@+id/btn_favorite"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/spacing_12"
+                    android:background="@drawable/bg_avatar"
+                    android:contentDescription="@string/desc_favorite"
+                    android:padding="@dimen/spacing_12"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_favorite_border"
+                    app:tint="@color/primary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_category"
+                style="@style/Text.UNIZO.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_16"
+                android:textColor="@color/secondary"
+                android:textStyle="bold"
+                tools:text="Livres" />
+
+            <TextView
+                android:id="@+id/tv_title"
+                style="@style/Text.UNIZO.ScreenTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_4"
+                tools:text="@string/sample_product_title" />
+
+            <TextView
+                android:id="@+id/tv_price"
+                style="@style/Text.UNIZO.Price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_8"
+                android:textSize="20sp"
+                tools:text="@string/sample_price" />
+
+            <TextView
+                style="@style/Text.UNIZO.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_24"
+                android:text="@string/details_description" />
+
+            <TextView
+                android:id="@+id/tv_description"
+                style="@style/Text.UNIZO.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_4"
+                tools:text="Très bon état, sans annotations." />
+
+            <TextView
+                style="@style/Text.UNIZO.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_24"
+                android:text="@string/details_seller" />
+
+            <TextView
+                android:id="@+id/tv_seller"
+                style="@style/Text.UNIZO.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_4"
+                android:textStyle="bold"
+                tools:text="@string/sample_seller_name" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_contact_seller"
+        style="@style/Widget.UNIZO.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_16"
+        android:minHeight="@dimen/button_height"
+        android:text="@string/dialog_contact_seller" />
+
+</LinearLayout>
